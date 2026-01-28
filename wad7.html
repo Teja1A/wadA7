@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Registration Form</h3>
+
+<form onsubmit="return check()">
+
+Name:<br>
+<input type="text" id="n"><br>
+<span id="n1" style="color:red"></span><br>
+
+Email:<br>
+<input type="text" id="e"><br>
+<span id="e1" style="color:red"></span><br>
+
+Password:<br>
+<input type="password" id="p"><br>
+<span id="p1" style="color:red"></span><br>
+
+Confirm Password:<br>
+<input type="password" id="cp"><br>
+<span id="cp1" style="color:red"></span><br>
+
+Mobile:<br>
+<input type="text" id="m"><br>
+<span id="m1" style="color:red"></span><br>
+
+Gender:<br>
+<input type="radio" name="g">Male
+<input type="radio" name="g">Female<br>
+<span id="g1" style="color:red"></span><br>
+
+<input type="checkbox" id="t">Accept Terms<br>
+<span id="t1" style="color:red"></span><br>
+
+<input type="submit" value="Register">
+
+</form>
+
+<script>
+function check() {
+    let ok = true;
+
+    n1.innerHTML = e1.innerHTML = p1.innerHTML =
+    cp1.innerHTML = m1.innerHTML = g1.innerHTML = t1.innerHTML = "";
+
+    if (n.value == "") { n1.innerHTML = "Required"; ok = false; }
+    if (e.value == "") { e1.innerHTML = "Required"; ok = false; }
+    if (p.value.length < 8) { p1.innerHTML = "Min 8 chars"; ok = false; }
+    if (p.value != cp.value) { cp1.innerHTML = "Not match"; ok = false; }
+    if (m.value.length != 10) { m1.innerHTML = "10 digits"; ok = false; }
+    if (!document.querySelector('input[name="g"]:checked')) {
+        g1.innerHTML = "Select gender"; ok = false;
+    }
+    if (!t.checked) { t1.innerHTML = "Accept terms"; ok = false; }
+
+    return ok;
+}
+</script>
+
+</body>
+</html>
